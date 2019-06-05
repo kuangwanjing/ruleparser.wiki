@@ -22,7 +22,7 @@ In this context, we will have three types of entities — Data, rules and contex
 
 The following diagram tells us how this data-rules-context model work to serve the favored video to the clients:
 
-![data structure](/Users/kuangwanjing/Documents/code/rule_parser_ds.png)
+![data structure](https://github.com/kuangwanjing/ruleparser/document/rule_parser_ds.png)
 
 Note that in different applications, rules and context may lie in different software layers. To be clear, in the video subscribing application, the context can be just the attributions of videos and rules lie in the user's profile. On the other hand, in the example of application configuration management, the context represents the application runtime environment and the rules lie in the description of a variation of the configuration. Therefore, in this design, these three concepts are separated as independent entity to make it more understandable. 
 
