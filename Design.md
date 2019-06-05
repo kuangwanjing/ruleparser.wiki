@@ -22,7 +22,7 @@ In this context, we will have three types of entities — Data, rules and contex
 
 The following diagram tells us how this data-rules-context model work to serve the favored video to the clients:
 
-![data structure](https://github.com/kuangwanjing/ruleparser/document/rule_parser_ds.png)
+![data structure](https://github.com/kuangwanjing/ruleparser/blob/master/document/rule_parser_ds.png)
 
 Note that in different applications, rules and context may lie in different software layers. To be clear, in the video subscribing application, the context can be just the attributions of videos and rules lie in the user's profile. On the other hand, in the example of application configuration management, the context represents the application runtime environment and the rules lie in the description of a variation of the configuration. Therefore, in this design, these three concepts are separated as independent entity to make it more understandable. 
 
@@ -47,7 +47,7 @@ The input of the parser is a bunch of rules and the context. First, we need to e
 
 For lexical and syntax analysis, a lexer scanner and state machine to build a rule syntax tree are needed. In fact, as soon as the rule is tokenized and the syntax tree is built, a corresponding matching action can be taken and another rule can be parsed at the same time to improve the performance. 
 
-![](/Users/kuangwanjing/Documents/code/rule_parser.png)
+![](https://github.com/kuangwanjing/ruleparser/blob/master/document/rule_parser.png)
 
 The rule parser output several rule executors which examine whether the particular field of the context falls into the pattern provided by the rule. The syntax of the rule is simple so that lexical scanning, state machine  and parsing are equivalent to parsing a mathematical expression like "c = a + b", which is solvable. The remaining question is how to generate the rule executors. How a rule executor behaves is determined by the rule and the context itself. If the rule is going to examine the version of the software, then at least the executor should have understand the format of the version. Therefore, by the understanding of the fields of the context, executors can be generated: it works like operation overloading in OOP and the behavior of the operation is determined by the type of the caller. Hence, we can bind the context with the examination behaviors and extract the proper behavior for each rule from the corresponding field of context to generate rule executors. That's why we need to extract information about the context. 
 
